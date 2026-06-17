@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+:root {
+  --background: #f0f9ff;
+  --foreground: #0f172a;
+  --font-sans: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #f0f9ff;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom premium scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f0f9ff;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.1);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.2);
+}
+
+/* Base style overrides for clean experience */
+::selection {
+  background: rgba(56, 189, 248, 0.2);
+  color: #0369a1;
+}
+
+@media print {
+  /* Hide interactive, floating, and canvas components */
+  .print\:hidden,
+  iframe,
+  canvas,
+  #floating-dock,
+  .background-glow {
+    display: none !important;
+  }
+
+  /* Reset body and background to plain white with high contrast dark text */
+  html, body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Expand main container to use full page width */
+  main {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Convert horizontal project scrollbar into a clean, vertically stacked list */
+  .projects-list-container {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: visible !important;
+    gap: 1.5rem !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Remove all 3D tilt translations, cards should lie flat on paper */
+  .projects-list-container > div,
+  .projects-list-container > section,
+  .projects-list-container > article {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex-shrink: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Avoid cutting cards or main sections across page boundaries */
+  section, 
+  .card,
+  article {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Headings color override and page-break settings */
+  h1, h2, h3, h4, h5, h6 {
+    color: #0f172a !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  p, span, li {
+    color: #334155 !important;
+  }
+
+  /* Append the target URL after external links on paper copy for full clarity */
+  a[href^="http"]:after {
+    content: " (" attr(href) ")";
+    font-size: 85%;
+    color: #0284c7;
+  }
+
+  a[href^="#"]:after {
+    content: "";
+  }
+}
+
